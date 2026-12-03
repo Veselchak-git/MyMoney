@@ -1,8 +1,20 @@
+:host {
+  display: block;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.grid > .card {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .cat-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
   max-height: 520px;
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
@@ -10,6 +22,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
   padding: 8px 8px 8px 4px;
   border-radius: 10px;
   transition: background 0.15s;
@@ -23,16 +37,30 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex: 1;
   min-width: 0;
+}
+
+.cat-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
 }
 
 .cat-row__name {
   font-size: 0.9375rem;
   font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cat-row__actions {
   display: flex;
+  flex-shrink: 0;
   gap: 4px;
   opacity: 0;
   transition: opacity 0.15s;
@@ -77,6 +105,7 @@
 }
 
 .cat-badge {
+  flex-shrink: 0;
   font-size: 0.6875rem;
   background: rgba(107, 114, 128, 0.08);
   color: var(--color-text-muted);
@@ -161,13 +190,26 @@
     padding: 6px 6px 6px 2px;
   }
 
+  .cat-row__meta {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
   .cat-row__name {
     font-size: 0.875rem;
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+
+  .cat-badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .cat-btn {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     font-size: 0.8125rem;
   }
 

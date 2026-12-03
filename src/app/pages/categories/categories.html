@@ -22,10 +22,12 @@
                   <div class="card-icon card-icon--income">
                     <i [class]="cat.icon" class="text-sm"></i>
                   </div>
-                  <span class="cat-row__name">{{ cat.name }}</span>
-                  @if (cat.isDefault) {
-                    <span class="cat-badge">По умолчанию</span>
-                  }
+                  <div class="cat-row__meta">
+                    <span class="cat-row__name">{{ cat.name }}</span>
+                    @if (cat.isDefault) {
+                      <span class="cat-badge">По умолчанию</span>
+                    }
+                  </div>
                 </div>
                 <div class="cat-row__actions">
                   <button (click)="openEdit(cat)" class="cat-btn cat-btn--edit" aria-label="Редактировать">
@@ -62,10 +64,12 @@
                   <div class="card-icon card-icon--expense">
                     <i [class]="cat.icon" class="text-sm"></i>
                   </div>
-                  <span class="cat-row__name">{{ cat.name }}</span>
-                  @if (cat.isDefault) {
-                    <span class="cat-badge">По умолчанию</span>
-                  }
+                  <div class="cat-row__meta">
+                    <span class="cat-row__name">{{ cat.name }}</span>
+                    @if (cat.isDefault) {
+                      <span class="cat-badge">По умолчанию</span>
+                    }
+                  </div>
                 </div>
                 <div class="cat-row__actions">
                   <button (click)="openEdit(cat)" class="cat-btn cat-btn--edit" aria-label="Редактировать">
